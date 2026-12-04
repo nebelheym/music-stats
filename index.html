@@ -66,6 +66,54 @@ h1{font-size:clamp(34px,5vw,52px)}
 </header>
 
 <style>
+.tm{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.ctl input[type=date]{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;color-scheme:dark}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:15px;white-space:nowrap}
+.btn.main{background:var(--hi);color:#1b1404;border-color:var(--hi);font-weight:700}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.calw{overflow-x:auto;margin-top:6px}
+#cal{min-width:640px;aspect-ratio:760/128}
+#cal rect{cursor:pointer}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:14px}
+.cstats div{border-top:1px solid var(--line);padding-top:6px}
+.cstats b{display:block;font:600 20px/1.2 Unbounded,sans-serif;white-space:nowrap}
+.cstats span{color:var(--mute);font-size:13px}
+.day{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:start}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}}
+.day h3{font:600 clamp(20px,2.2vw,26px)/1.15 Unbounded,sans-serif;margin:0 0 4px}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.tl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl .t small{color:var(--mute);font-size:13px}
+.ln{display:flex;gap:4px;align-items:center}
+.ln a,.ln button{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+.ln .sp{color:var(--sp)}.ln .yt{color:var(--yt)}.ln .am{color:var(--am)}
+.ln button.play{background:var(--sp);color:#0b1f12;border-color:var(--sp)}
+.dart{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dart span{padding:3px 10px;border-radius:14px;border:1px solid var(--line);font-size:14px;white-space:nowrap}
+@media(max-width:860px){.tm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="time">
+ <div class="wrap">
+  <h2 id="tmh">Машина времени: что звучало в любой день</h2>
+  <p class="lead">Выберите день в календаре или дату, переключитесь на весь месяц, или нажмите «Случайный день». Чем ярче клетка, тем больше часов музыки.</p>
+  <div class="ctl">
+   <input type="date" id="dpick" aria-label="Дата">
+   <button class="btn" id="dprev" aria-label="Предыдущий день">◀</button>
+   <button class="btn" id="dnext" aria-label="Следующий день">▶</button>
+   <button class="btn" id="mmode" aria-pressed="false">Весь месяц</button>
+   <button class="btn main" id="rnd">Случайный день</button>
+  </div>
+  <div class="yrs" id="cyrs" style="margin-bottom:6px"></div>
+  <div class="calw"><div class="fig" id="cal"><svg id="calsvg" role="img" aria-label="Календарь прослушиваний по дням"></svg></div></div>
+  <div class="cstats" id="cstats"></div>
+  <div class="day" id="dcard" aria-live="polite"><p class="muted">Загружаю историю по дням…</p></div>
+ </div>
+</section>
+
+<style>
 .ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 .search{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;margin-bottom:10px}
 .list{max-height:620px;overflow:auto;border-top:1px solid var(--line)}
@@ -114,7 +162,28 @@ h1{font-size:clamp(34px,5vw,52px)}
 .ylist .r .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.ygrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="years">
+<style>
+.tsr{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tsr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.tsr .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tsr .t span{color:var(--mute);font-size:13px}
+.tsr .t .st{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0e0b14;border-top:1px solid var(--line);padding:8px max(5vw,16px);display:none}
+.player.on{display:block}
+.player .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.player iframe{flex:1;height:80px;border:0;border-radius:12px}
+</style>
+<section class="band" id="tracks">
+ <div class="wrap">
+  <h2 id="tsh">Любая песня: сколько раз, когда впервые и когда в последний раз</h2>
+  <p class="lead">Поиск по всем трекам из трёх сервисов. «Переключал» — доля запусков, которые были пропущены. Кнопки открывают трек в Spotify, YouTube Music или Apple Music; ▶ играет его прямо здесь.</p>
+  <input class="search" id="tq" type="search" placeholder="Название трека или артист" aria-label="Поиск трека">
+  <ul class="tsr" id="tres"></ul>
+ </div>
+</section>
+<div class="player" id="player"><div class="in"><iframe id="pframe" title="Плеер Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><button class="btn" id="pclose" aria-label="Закрыть плеер">✕</button></div></div>
+
+<section class="band" id="years" style="background:#1c1626">
  <div class="wrap">
   <h2>Год за годом вкус уходил от инди к своему ядру</h2>
   <div class="yrs" id="yrs"></div>
@@ -131,7 +200,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 .facts span{color:var(--mute);font-size:14px}
 @media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="habits" style="background:#1c1626">
+<section class="band" id="habits">
  <div class="wrap">
   <h2 id="clockh">Сутки: музыка звучит с утра до глубокой ночи</h2>
   <p class="lead">Часы прослушивания по времени суток (берлинское время), все сервисы вместе. Справа — как именно он слушает, по данным Spotify.</p>
@@ -162,7 +231,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 .tags.ban span.k{color:var(--ink);border-color:var(--yt)}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="spotify">
+<section class="band" id="spotify" style="background:#1c1626">
  <div class="wrap">
   <h2>Spotify считает его одним из 0,33% самых преданных слушателей Дайте танк (!)</h2>
   <p class="lead">Что сервис сам записал о нём в 2025–2026 годах: итоги Wrapped, группы слушателей, блокировки и поиск.</p>
@@ -312,5 +381,98 @@ $('srch').innerHTML=SR.map(s=>`<span>${esc(s)}</span>`).join('');
 sel=D.arts[0];renderList();renderPanel();renderYear();drawWave();
 }
 </script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v>=10?Math.round(v).toLocaleString('ru-RU'):(+v).toLocaleString('ru-RU',{maximumFractionDigits:1});
+const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const WD=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+const SVC=[['Spotify','var(--sp)'],['YouTube Music','var(--yt)'],['Apple Music','var(--am)']];
+const canEmbed=/github\.io$/.test(location.hostname);
+let TK=null,DY=null,cur=0,month=false,cy=null;
+const ds=i=>{const d=new Date(Date.parse(DY.start+'T00:00:00Z')+i*864e5);return d};
+const iso=d=>d.toISOString().slice(0,10);
+const idxOf=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(DY.start+'T00:00:00Z'))/864e5);
+const dayH=i=>DY.sum[i][0]+DY.sum[i][1]+DY.sum[i][2];
+function links(t){const [ , , , , , , , ,sp,yt,am]=t;let h='';
+ if(sp&&canEmbed)h+=`<button class="play" data-sp="${esc(sp)}" aria-label="Играть здесь">▶</button>`;
+ if(sp)h+=`<a class="sp" href="https://open.spotify.com/track/${esc(sp)}" target="_blank" rel="noopener" title="Открыть в Spotify">SP</a>`;
+ if(yt)h+=`<a class="yt" href="https://music.youtube.com/watch?v=${esc(yt)}" target="_blank" rel="noopener" title="Открыть в YouTube Music">YT</a>`;
+ if(am)h+=`<a class="am" href="https://music.apple.com/song/${esc(am)}" target="_blank" rel="noopener" title="Открыть в Apple Music">AM</a>`;
+ return `<span class="ln">${h}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button.play');if(!b)return;$('pframe').src=`https://open.spotify.com/embed/track/${encodeURIComponent(b.dataset.sp)}?theme=0`;$('player').classList.add('on');document.body.style.paddingBottom='100px'});
+$('pclose').addEventListener('click',()=>{$('player').classList.remove('on');$('pframe').src='about:blank';document.body.style.paddingBottom=''});
+
+/* calendar */
+const cs=$('calsvg');
+function years(){const a=new Set();for(let i=0;i<DY.sum.length;i++)a.add(ds(i).getUTCFullYear());return [...a]}
+function drawCal(){
+ if(!DY)return;const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;
+ const y0=Date.UTC(cy,0,1),first=new Date(y0),off=(first.getUTCDay()+6)%7;
+ const nd=((cy%4===0)?366:365),L=28,T=16,cols=Math.ceil((nd+off)/7),c=Math.min((W-L-2)/cols,(H-T-2)/7),g=Math.max(c*.14,1);
+ let o='';['пн','ср','пт'].forEach((w,k)=>{o+=`<text x="0" y="${T+(k*2)*c+c*.75}" fill="var(--mute)" font-size="11">${w}</text>`});
+ for(let m=0;m<12;m++){const di=Math.round((Date.UTC(cy,m,1)-y0)/864e5),col=Math.floor((di+off)/7);o+=`<text x="${L+col*c}" y="11" fill="var(--mute)" font-size="11">${MONN[m].slice(0,3)}</text>`}
+ for(let k=0;k<nd;k++){const s=iso(new Date(y0+k*864e5)),i=idxOf(s);const col=Math.floor((k+off)/7),row=(k+off)%7;
+  let fill='var(--bg2)',op=1;if(i>=0&&i<DY.sum.length){const h=dayH(i);if(h>0){fill='var(--hi)';op=Math.min(1,.18+h/4*.82)}}else{op=.35}
+  const isSel=i===cur||(month&&i>=0&&i<DY.sum.length&&ds(i).getUTCMonth()===ds(cur).getUTCMonth()&&ds(i).getUTCFullYear()===ds(cur).getUTCFullYear());
+  o+=`<rect data-i="${i}" x="${L+col*c}" y="${T+row*c}" width="${c-g}" height="${c-g}" rx="2" fill="${fill}" fill-opacity="${op}" ${isSel?'stroke="var(--ink)" stroke-width="1.5"':''}><title>${s}: ${i>=0&&i<DY.sum.length?fmt(dayH(i))+' ч':'нет данных'}</title></rect>`}
+ cs.innerHTML=o;
+}
+cs.addEventListener('click',e=>{const r=e.target.closest('rect');if(!r)return;const i=+r.dataset.i;if(i>=0&&i<DY.sum.length)go(i)});
+const calro=new ResizeObserver(drawCal);calro.observe(cs);
+function stats(){
+ let best=0,run=0,bestEnd=0,on=0;DY.sum.forEach((v,i)=>{if(v[0]+v[1]+v[2]>0.02){run++;on++;if(run>best){best=run;bestEnd=i}}else run=0});
+ let rec=0;DY.sum.forEach((v,i)=>{if(dayH(i)>dayH(rec))rec=i});
+ const yrDays=DY.sum.filter((v,i)=>ds(i).getUTCFullYear()===cy&&v[0]+v[1]+v[2]>0.02).length;
+ const rd=ds(rec);
+ $('cstats').innerHTML=[[`${on}`,'дней с музыкой за всё время'],[`${best} дн.`,`самая длинная серия, до ${ds(bestEnd).getUTCDate()} ${MONF[ds(bestEnd).getUTCMonth()]} ${ds(bestEnd).getUTCFullYear()}`],[`${fmt(dayH(rec))} ч`,`рекорд: ${rd.getUTCDate()} ${MONF[rd.getUTCMonth()]} ${rd.getUTCFullYear()}`],[`${yrDays}`,`дней с музыкой в ${cy}`]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('tmh').textContent=`Машина времени: ${on} дней с музыкой, рекорд — ${fmt(dayH(rec))} ч за ${rd.getUTCDate()} ${MONF[rd.getUTCMonth()]} ${rd.getUTCFullYear()}`;
+}
+function renderYears(){$('cyrs').innerHTML=years().map(y=>`<button aria-pressed="${y===cy}" data-y="${y}">${y}</button>`).join('')}
+$('cyrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cy=+b.dataset.y;renderYears();drawCal();stats()});
+
+/* day / month card */
+function renderDay(){
+ const d=ds(cur);let idx=[cur];
+ if(month)idx=DY.sum.map((_,i)=>i).filter(i=>{const x=ds(i);return x.getUTCMonth()===d.getUTCMonth()&&x.getUTCFullYear()===d.getUTCFullYear()});
+ const sv=[0,1,2].map(j=>idx.reduce((s,i)=>s+DY.sum[i][j],0)),tot=sv[0]+sv[1]+sv[2];
+ const agg=new Map();idx.forEach(i=>DY.tr[i].forEach(([t,n,m])=>{const e=agg.get(t)||[0,0];e[0]+=n;e[1]+=m;agg.set(t,e)}));
+ const list=[...agg.entries()].sort((a,b)=>b[1][1]-a[1][1]);
+ const art=new Map();list.forEach(([t,[n,m]])=>{const a=TK.tracks[t][1];art.set(a,(art.get(a)||0)+m)});
+ const ta=[...art.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const title=month?`${MONN[d.getUTCMonth()]} ${d.getUTCFullYear()}`:`${d.getUTCDate()} ${MONF[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${WD[(d.getUTCDay()+6)%7]}`;
+ let h=`<h3>${title}</h3>`;
+ if(!tot){h+=`<p class="muted">В этот ${month?'месяц':'день'} в выгрузках нет ни одного прослушивания. До декабря 2023 года это может значить, что музыка звучала на YouTube Music, история которого за те годы удалена.</p>`}
+ else{h+=`<div class="dg"><div><div class="muted">${fmt(tot)} ч музыки · ${list.length} ${list.length%10===1&&list.length%100!==11?'трек':'треков'}</div><div class="split">${SVC.map((s,j)=>`<div style="border-color:${s[1]}"><b>${fmt(sv[j])} ч</b>${s[0]}</div>`).join('')}</div><div class="muted">Артисты</div><div class="dart">${ta.map(([a,m])=>`<span>${esc(TK.artists[a])} · ${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'}</span>`).join('')}</div></div><ul class="tl" style="margin-top:0">${list.slice(0,month?20:12).map(([t,[n,m]])=>{const x=TK.tracks[t];return `<li><span class="t">${esc(x[0])} <small>— ${esc(TK.artists[x[1]])} · ${n?n+'×, ':''}${Math.round(m)} мин</small></span>${links(x)}</li>`}).join('')}</ul></div>`}
+ $('dcard').innerHTML=h;$('dpick').value=iso(d);
+}
+function go(i){cur=Math.max(0,Math.min(DY.sum.length-1,i));const y=ds(cur).getUTCFullYear();if(y!==cy){cy=y;renderYears();stats()}renderDay();drawCal()}
+$('dpick').addEventListener('change',e=>{if(e.target.value)go(idxOf(e.target.value))});
+$('dprev').addEventListener('click',()=>{if(!month)go(cur-1);else{const d=ds(cur);go(idxOf(iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1)))))}});
+$('dnext').addEventListener('click',()=>{if(!month)go(cur+1);else{const d=ds(cur);go(idxOf(iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)))))}});
+$('mmode').addEventListener('click',e=>{month=!month;e.target.setAttribute('aria-pressed',month);renderDay();drawCal()});
+$('rnd').addEventListener('click',()=>{const pool=DY.sum.map((v,i)=>i).filter(i=>dayH(i)>0.3);go(pool[Math.floor(Math.random()*pool.length)])});
+
+/* track search */
+function search(){
+ const q=$('tq').value.trim().toLowerCase();
+ let res=TK.tracks.map((t,i)=>i);
+ if(q)res=res.filter(i=>{const t=TK.tracks[i];return t[0].toLowerCase().includes(q)||TK.artists[t[1]].toLowerCase().includes(q)});
+ res.sort((a,b)=>TK.tracks[b][3]-TK.tracks[a][3]);
+ const shown=res.slice(0,40);
+ $('tres').innerHTML=shown.length?shown.map(i=>{const t=TK.tracks[i];const sk=t[2]?Math.round(t[4]/t[2]*100):0;const svc=[0,1,2].filter(j=>t[7]>>j&1).map(j=>`<span style="color:${SVC[j][1]}">${SVC[j][0]}</span>`).join(', ');
+  return `<li><span class="t"><b>${esc(t[0])}</b><span>${esc(TK.artists[t[1]])} · ${svc}</span><br><span class="st">${t[2]} запусков · ${t[3]>=60?fmt(t[3]/60)+' ч':Math.round(t[3])+' мин'} · переключал ${Math.min(sk,100)}% · ${t[5]===t[6]?t[5]:t[5]+' — '+t[6]}</span></span>${links(t)}</li>`}).join('')+(res.length>40?`<li class="muted" style="display:block">Ещё ${res.length-40} — уточните запрос.</li>`:''):`<li class="muted" style="display:block">Ничего не нашлось.</li>`;
+ $('tsh').textContent=q?`Нашлось ${res.length} треков`:`${TK.tracks.length.toLocaleString('ru-RU')} треков: сколько раз, когда впервые и в последний раз`;
+}
+$('tq').addEventListener('input',search);
+
+Promise.all(['tracks.json','days.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})))
+ .then(([t,d])=>{TK=t;DY=d;let rec=0;DY.sum.forEach((v,i)=>{if(dayH(i)>dayH(rec))rec=i});cur=rec;cy=ds(cur).getUTCFullYear();renderYears();stats();renderDay();drawCal();search()})
+ .catch(()=>{$('dcard').innerHTML='<p class="muted">Не удалось загрузить историю по дням. Обновите страницу.</p>'});
+}
+</script>
+
 </body>
 </html>
