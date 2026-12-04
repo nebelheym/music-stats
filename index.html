@@ -256,12 +256,58 @@ h1{font-size:clamp(34px,5vw,52px)}
 .facts span{color:var(--mute);font-size:14px}
 @media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="genres">
+<style>
+.wrc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.wrc>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wrc .big2{font:600 clamp(26px,3vw,36px)/1.05 Unbounded,sans-serif;display:block}
+.wrc ol{margin:6px 0 0;padding-left:1.3em}
+.wrc ol li{padding:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv span:nth-child(odd){color:var(--mute)}
+#net{height:clamp(420px,56vw,620px)}
+#net circle{cursor:pointer}
+.nl{color:var(--mute);font-size:14px;margin-top:8px;min-height:2.6em}
+.chain{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-size:13px}
+.chain span{padding:2px 8px;border-radius:10px;background:#2a2236;white-space:nowrap}
+.chain span.ar{background:none;color:var(--mute);padding:2px 0}
+.ses{list-style:none;margin:0;padding:0}
+.ses li{border-bottom:1px solid var(--line);padding:12px 0}
+.ses b{font-weight:700}
+.pct{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:6px 0}
+.pct span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct .v{text-align:right;font-variant-numeric:tabular-nums}
+.pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pls>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pls h3{font:600 19px/1.2 Unbounded,sans-serif;margin:0}
+.pls ol{margin:0;padding-left:1.3em;font-size:14px;color:var(--mute)}
+.pls ol li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pls .btn{margin-top:auto}
+.pst{font-size:14px;color:var(--mute);min-height:1.4em}
+.pst a{color:var(--sp)}
+@media(max-width:860px){.wrc,.pls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="wrapped">
+ <div class="wrap">
+  <h2 id="wrh">Итоги каждого года по трём сервисам</h2>
+  <p class="lead">Как Spotify Wrapped, только за все годы с 2021-го и со всеми сервисами вместе.</p>
+  <div class="yrs" id="wyrs"></div>
+  <div class="wrc" id="wcard"></div>
+ </div>
+</section>
+<section class="band" id="genres" style="background:#1c1626">
  <div class="wrap">
   <h2 id="genh">Жанры во времени</h2>
   <p class="lead">Доля каждого жанра в часах прослушивания, по кварталам, все сервисы вместе. Жанры размечены вручную для 220 главных артистов, это около 70% всего времени; остальное — в «прочем». Нажмите на жанр, чтобы оставить только его.</p>
   <div class="leg" id="gleg"></div>
   <div class="fig" id="gchart"><svg id="gsvg" role="img" aria-label="Доли жанров по кварталам"></svg></div>
+ </div>
+</section>
+<section class="band" id="net-s">
+ <div class="wrap">
+  <h2 id="neth">Карта вкуса: кто звучит в одних и тех же сессиях</h2>
+  <p class="lead">45 главных артистов. Линия — их часто включают в одну сессию (заход без перерыва больше 20 минут). Цвет — кластер, который алгоритм нашёл сам по этим связям, без жанровой разметки. Размер — часы. Нажмите на артиста, чтобы увидеть его соседей.</p>
+  <div class="fig" id="net"><svg id="nsvg" role="img" aria-label="Граф связей между артистами"></svg></div>
+  <p class="nl" id="nl">Нажмите на круг.</p>
  </div>
 </section>
 <section class="band" id="habits" style="background:#1c1626">
@@ -295,6 +341,22 @@ h1{font-size:clamp(34px,5vw,52px)}
 .tags.ban span.k{color:var(--ink);border-color:var(--yt)}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band" id="mn">
+ <div class="wrap">
+  <h2 id="mnh">Утренние и ночные артисты</h2>
+  <p class="lead">Доля прослушивания артиста, пришедшаяся на утро (5:00–10:00) или на ночь (0:00–5:00). Только артисты с тремя и более часами; Spotify и YouTube Music.</p>
+  <div class="g2"><div><h3 class="sub">Утро</h3><div id="morn"></div></div><div><h3 class="sub">Ночь</h3><div id="night"></div></div></div>
+ </div>
+</section>
+<section class="band" id="sess" style="background:#1c1626">
+ <div class="wrap">
+  <h2 id="sessh">Повторы и сессии</h2>
+  <div class="g2">
+   <div><h3 class="sub">Треки на повторе</h3><p class="muted" style="margin:0">Больше всего запусков одной песни за один день.</p><ul class="ol" id="rep"></ul><p class="muted" id="repw" style="margin-top:10px"></p></div>
+   <div><h3 class="sub">Самые длинные сессии</h3><p class="muted" style="margin:0" id="sstat"></p><ul class="ses" id="sesl"></ul></div>
+  </div>
+ </div>
+</section>
 <section class="band" id="skip">
  <div class="wrap">
   <h2 id="skiph">Скипаю сразу и слушаю до конца</h2>
@@ -305,7 +367,14 @@ h1{font-size:clamp(34px,5vw,52px)}
   </div>
  </div>
 </section>
-<section class="band" id="spotify" style="background:#1c1626">
+<section class="band" id="pl" style="background:#1c1626">
+ <div class="wrap">
+  <h2>Плейлисты из истории — прямо в Spotify</h2>
+  <p class="lead" id="pllead">Кнопка создаёт приватный плейлист в вашем аккаунте Spotify. Треки, которые звучали только на YouTube Music или Apple Music, ищутся в Spotify по названию. В машине времени есть такая же кнопка для любого дня или месяца.</p>
+  <div class="pls" id="pls"></div>
+ </div>
+</section>
+<section class="band" id="spotify">
  <div class="wrap">
   <h2>Spotify считает его одним из 0,33% самых преданных слушателей Дайте танк (!)</h2>
   <p class="lead">Что сервис сам записал о нём в 2025–2026 годах: итоги Wrapped, группы слушателей, блокировки и поиск.</p>
@@ -469,7 +538,8 @@ const MONN=['январь','февраль','март','апрель','май','
 const WD=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
 const SVC=[['Spotify','var(--sp)'],['YouTube Music','var(--yt)'],['Apple Music','var(--am)']];
 const canEmbed=/github\.io$/.test(location.hostname);
-let TK=null,DY=null,cur=0,month=false,cy=null;
+let TK=null,DY=null,cur=0,month=false,cy=null,curList=null;
+document.addEventListener('click',e=>{if(e.target.id==='dpl'&&curList&&window.MSPL)window.MSPL('Машина времени: '+curList.title,'Что звучало в этот период, по истории прослушиваний.',curList.items,$('dpst'))});
 const ds=i=>{const d=new Date(Date.parse(DY.start+'T00:00:00Z')+i*864e5);return d};
 const iso=d=>d.toISOString().slice(0,10);
 const idxOf=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(DY.start+'T00:00:00Z'))/864e5);
@@ -523,7 +593,8 @@ function renderDay(){
  const title=month?`${MONN[d.getUTCMonth()]} ${d.getUTCFullYear()}`:`${d.getUTCDate()} ${MONF[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${WD[(d.getUTCDay()+6)%7]}`;
  let h=`<h3>${title}</h3>`;
  if(!tot){h+=`<p class="muted">В этот ${month?'месяц':'день'} в выгрузках нет ни одного прослушивания. До декабря 2023 года это может значить, что музыка звучала на YouTube Music, история которого за те годы удалена.</p>`}
- else{h+=`<div class="dg"><div><div class="muted">${fmt(tot)} ч музыки · ${list.length} ${list.length%10===1&&list.length%100!==11?'трек':'треков'}</div><div class="split">${SVC.map((s,j)=>`<div style="border-color:${s[1]}"><b>${fmt(sv[j])} ч</b>${s[0]}</div>`).join('')}</div><div class="muted">Артисты</div><div class="dart">${ta.map(([a,m])=>`<span>${esc(TK.artists[a])} · ${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'}</span>`).join('')}</div></div><ul class="tl" style="margin-top:0">${list.slice(0,month?20:12).map(([t,[n,m]])=>{const x=TK.tracks[t];return `<li><span class="t">${esc(x[0])} <small>— ${esc(TK.artists[x[1]])} · ${n?n+'×, ':''}${Math.round(m)} мин</small></span>${links(x)}</li>`}).join('')}</ul></div>`}
+ else{h+=`<div class="dg"><div><div class="muted">${fmt(tot)} ч музыки · ${list.length} ${list.length%10===1&&list.length%100!==11?'трек':'треков'}</div><div class="split">${SVC.map((s,j)=>`<div style="border-color:${s[1]}"><b>${fmt(sv[j])} ч</b>${s[0]}</div>`).join('')}</div><div class="muted">Артисты</div><div class="dart">${ta.map(([a,m])=>`<span>${esc(TK.artists[a])} · ${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'}</span>`).join('')}</div></div><ul class="tl" style="margin-top:0">${list.slice(0,month?20:12).map(([t,[n,m]])=>{const x=TK.tracks[t];return `<li><span class="t">${esc(x[0])} <small>— ${esc(TK.artists[x[1]])} · ${n?n+'×, ':''}${Math.round(m)} мин</small></span>${links(x)}</li>`}).join('')}</ul><button class="btn main" id="dpl" style="margin-top:12px">Собрать плейлист из ${month?'этого месяца':'этого дня'}</button><div class="pst" id="dpst"></div></div>`}
+ curList={title,items:list.slice(0,100).map(([t])=>({t:TK.tracks[t][0],a:TK.artists[TK.tracks[t][1]],sp:TK.tracks[t][8]}))};
  $('dcard').innerHTML=h;$('dpick').value=iso(d);
 }
 function go(i){cur=Math.max(0,Math.min(DY.sum.length-1,i));const y=ds(cur).getUTCFullYear();if(y!==cy){cy=y;renderYears();stats()}renderDay();drawCal()}
@@ -655,6 +726,120 @@ const ro=[];let EXG=[];const gk=a=>{const k=EXG[a]||'';return 'ABCDEF'.includes(
  $('skiph').textContent=`${Math.round(quick/all*100)}% запусков скипаются в первые 10 секунд, ${Math.round(done/all*100)}% дослушиваются до конца`;
  $('sk1').innerHTML=EX.skip.map(r=>`<li><span class="t">${esc(r[0])} <small>— ${esc(r[1])} · ${r[3]} из ${r[2]} запусков</small></span><span class="ln">${spl(r[5])}</span></li>`).join('');
  $('sk2').innerHTML=EX.fin.map(r=>`<li><span class="t">${esc(r[0])} <small>— ${esc(r[1])} · ${r[4]} из ${r[2]} до конца</small></span><span class="ln">${spl(r[5])}</span></li>`).join('');
+}).catch(()=>{});
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v>=10?Math.round(v).toLocaleString('ru-RU'):(+v).toLocaleString('ru-RU',{maximumFractionDigits:1});
+const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dlab=s=>`${+s.slice(8,10)} ${MONF[+s.slice(5,7)-1]} ${s.slice(0,4)}`;
+const GN={A:'Рок и инди (рус/укр)',B:'Рэп и трэп (рус/укр)',C:'Андеграунд и хайперпоп',D:'Западный рок и метал',E:'Западный инди, альт и поп',F:'Инструментал и саундтреки'};
+const CL=['#e8a33d','#5aa9e6','#b07cf0','#d4574a','#3fbf9b','#f08fc0','#c9c36a','#8fd0ff','#9aa3ad','#e07b39','#7d6bd6'];
+const isGH=/github\.io$/.test(location.hostname);
+const ros=[];const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);ros.push(o)};
+/* ---------- Spotify playlist maker (PKCE) ---------- */
+const SP={cid:'66401cb057df4e25b69458a74366d163',redirect:location.origin+location.pathname,scope:'playlist-modify-private playlist-modify-public'};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function login(){const v=b64(crypto.getRandomValues(new Uint8Array(48)));ss.set('pk_v',v);const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SP.cid,response_type:'code',redirect_uri:SP.redirect,code_challenge_method:'S256',code_challenge:ch,scope:SP.scope})}
+async function tokenFromCode(code){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SP.cid,grant_type:'authorization_code',code,redirect_uri:SP.redirect,code_verifier:ss.get('pk_v')||''})});
+ if(!r.ok)throw new Error('token');const j=await r.json();ss.set('pk_t',j.access_token);ss.set('pk_exp',String(Date.now()+j.expires_in*1000-60000));return j.access_token}
+const tok=()=>{const t=ss.get('pk_t'),e=+(ss.get('pk_exp')||0);return t&&Date.now()<e?t:null};
+async function api(path,opt={}){const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+tok(),'Content-Type':'application/json'}});if(r.status===429){await new Promise(z=>setTimeout(z,1500));return api(path,opt)}return r}
+async function makePlaylist(name,desc,items,out){
+ if(!isGH){out.textContent='Создание плейлистов работает на сайте nebelheym.github.io/music-stats — здесь, внутри Claude, вход в Spotify заблокирован.';return}
+ if(!tok()){ss.set('pk_job',JSON.stringify({name,desc,items}));out.textContent='Перехожу ко входу в Spotify…';login();return}
+ out.textContent='Ищу треки в Spotify…';const uris=[];let miss=0;
+ for(let i=0;i<items.length;i++){const it=items[i];if(it.sp){uris.push('spotify:track:'+it.sp);continue}
+  const q=`track:${it.t.replace(/["]/g,'')} artist:${it.a.replace(/["]/g,'')}`;const r=await api('/search?'+new URLSearchParams({q,type:'track',limit:'1'}));
+  if(r.ok){const j=await r.json();const f=j.tracks&&j.tracks.items&&j.tracks.items[0];if(f)uris.push(f.uri);else miss++}else miss++;
+  out.textContent=`Ищу треки в Spotify… ${i+1} из ${items.length}`}
+ const uniq=[...new Set(uris)];if(!uniq.length){out.textContent='Ни один трек не нашёлся в Spotify.';return}
+ let r=await api('/me/playlists',{method:'POST',body:JSON.stringify({name,description:desc,public:false})});
+ if(!r.ok){const me=await (await api('/me')).json();r=await api(`/users/${encodeURIComponent(me.id)}/playlists`,{method:'POST',body:JSON.stringify({name,description:desc,public:false})})}
+ if(!r.ok){out.textContent='Spotify не дал создать плейлист (код '+r.status+').';return}
+ const pl=await r.json();
+ for(let i=0;i<uniq.length;i+=100){const body=JSON.stringify({uris:uniq.slice(i,i+100)});let a=await api(`/playlists/${pl.id}/items`,{method:'POST',body});if(!a.ok)a=await api(`/playlists/${pl.id}/tracks`,{method:'POST',body});if(!a.ok){out.textContent='Плейлист создан, но треки добавить не удалось (код '+a.status+').';return}}
+ out.innerHTML=`Готово: ${uniq.length} треков${miss?`, не нашлось ${miss}`:''}. <a href="${esc(pl.external_urls&&pl.external_urls.spotify||'https://open.spotify.com/playlist/'+pl.id)}" target="_blank" rel="noopener">Открыть «${esc(name)}» в Spotify</a>`;
+}
+window.MSPL=makePlaylist;
+(window.MSDATA||Promise.reject()).then(async([TK,DY,EX])=>{
+ const E2=await (await fetch('extra2.json')).json();
+ const A=TK.artists,TR=TK.tracks;
+ const start=Date.parse(DY.start+'T00:00:00Z');const dayS=i=>new Date(start+i*864e5).toISOString().slice(0,10);
+ const aH=new Float64Array(A.length),aF=Array(A.length).fill('9999'),aL=Array(A.length).fill('0000');
+ TR.forEach(t=>{aH[t[1]]+=t[3]/60;if(t[5]<aF[t[1]])aF[t[1]]=t[5];if(t[6]>aL[t[1]])aL[t[1]]=t[6]});
+ const gk=a=>{const k=EX.gen[a]||'';return GN[k]?k:''};
+ /* ---------- repeats ---------- */
+ const reps=[];const wk=new Map();
+ DY.tr.forEach((l,di)=>{const d=dayS(di);const w=Math.floor((di+start/864e5+3)/7);l.forEach(([t,n])=>{if(n>=4)reps.push([t,d,n]);const k=t+'|'+w;wk.set(k,(wk.get(k)||0)+n)})});
+ reps.sort((a,b)=>b[2]-a[2]);
+ $('rep').innerHTML=reps.slice(0,10).map(([t,d,n])=>`<li><span class="t">${esc(TR[t][0])} <small>— ${esc(A[TR[t][1]])} · ${dlab(d)}</small></span><span class="v">${n} раз</span></li>`).join('');
+ let bw=['',0];wk.forEach((v,k)=>{if(v>bw[1])bw=[k,v]});const bwt=TR[+bw[0].split('|')[0]],bwd=new Date((+bw[0].split('|')[1]*7-3)*864e5).toISOString().slice(0,10);
+ $('repw').textContent=`Рекорд за неделю: «${bwt[0]}» (${A[bwt[1]]}) — ${bw[1]} запусков за неделю с ${dlab(bwd)}.`;
+ /* ---------- sessions ---------- */
+ const st=E2.sstat;$('sstat').textContent=`Всего ${st.n.toLocaleString('ru-RU')} сессий. Обычная длится ${st.med} минут, 90% короче ${st.p90} минут, и лишь ${st.h3} дольше трёх часов.`;
+ $('sessh').textContent=`Повторы и сессии: «${TR[reps[0][0]][0]}» ${reps[0][2]} раз за день и сессия на ${fmt(E2.sess[0].h)} ч`;
+ const tm=s=>s.slice(11,16);
+ $('sesl').innerHTML=E2.sess.map(s=>{const ch=s.q.map(([a,c],i)=>(i?'<span class="ar">→</span>':'')+`<span>${esc(a==null?'?':A[a])}${c>1?' ×'+c:''}</span>`).join('');
+  return `<li><b>${dlab(s.s)}</b>, ${tm(s.s)}–${tm(s.e)} · ${fmt(s.h)} ч музыки · ${s.n} треков · ${s.svc?'YouTube Music':'Spotify'}<div class="chain">${ch}</div></li>`}).join('');
+ /* ---------- morning / night ---------- */
+ const pr=(l,c)=>{const mx=Math.max(...l.map(r=>r[2]));return l.map(([a,h,p])=>`<div class="pct"><span>${esc(A[a])}</span><span class="bar"><i style="width:${p/mx*100}%;background:${c}"></i></span><span class="v">${p}%</span></div>`).join('')};
+ $('morn').innerHTML=pr(E2.morn,'var(--hi)');$('night').innerHTML=pr(E2.night,'var(--am)');
+ $('mnh').textContent=`${A[E2.morn[0][0]]} — самый утренний артист, ${A[E2.night[0][0]]} — самый ночной`;
+ /* ---------- network ---------- */
+ const ns=$('nsvg');let selN=null;
+ const nb=new Map();E2.ge.forEach(([a,b,c,w])=>{(nb.get(a)||nb.set(a,[]).get(a)).push([b,c]);(nb.get(b)||nb.set(b,[]).get(b)).push([a,c])});
+ const drawN=()=>{const W=ns.clientWidth,H=ns.clientHeight;if(!W)return;const pad=W<520?34:60,mxh=Math.max(...E2.gn.map(n=>n[1]));
+  const P=new Map(E2.gn.map(n=>[n[0],[pad+n[2]*(W-2*pad),pad*.6+n[3]*(H-pad*1.2)]]));const R=h=>(W<520?3:5)+Math.sqrt(h/mxh)*(W<520?14:26);
+  const near=selN!=null?new Set([selN,...(nb.get(selN)||[]).map(e=>e[0])]):null;
+  let o='';E2.ge.forEach(([a,b,c,w])=>{const p=P.get(a),q=P.get(b);const on=near&&(a===selN||b===selN);o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${(on?1.2:.6)+w*4}" opacity="${near&&!on?.15:.8}"/>`});
+  const order=[...E2.gn].sort((x,y)=>y[1]-x[1]);const labN=new Set(order.slice(0,W<520?12:26).map(n=>n[0]));
+  E2.gn.forEach(n=>{const [x,y]=P.get(n[0]);const dim=near&&!near.has(n[0]);o+=`<circle data-a="${n[0]}" cx="${x}" cy="${y}" r="${R(n[1])}" fill="${n[5]>=0?CL[n[5]%CL.length]:'#777'}" opacity="${dim?.18:.92}" stroke="${n[0]===selN?'var(--ink)':'var(--bg)'}" stroke-width="2"><title>${esc(A[n[0]])}: ${fmt(n[1])} ч</title></circle>`});
+  E2.gn.forEach(n=>{if(!labN.has(n[0])&&!(near&&near.has(n[0])))return;const [x,y]=P.get(n[0]);const dim=near&&!near.has(n[0]);o+=`<text x="${x}" y="${y-R(n[1])-4}" text-anchor="middle" font-size="${W<520?11:13}" fill="var(--ink)" opacity="${dim?.25:1}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none">${esc(A[n[0]])}</text>`});
+  ns.innerHTML=o};
+ ns.addEventListener('click',e=>{const c=e.target.closest('circle');if(!c){selN=null;$('nl').textContent='Нажмите на круг.';drawN();return}selN=+c.dataset.a;const l=(nb.get(selN)||[]).sort((a,b)=>b[1]-a[1]);$('nl').textContent=l.length?`${A[selN]} чаще всего звучит в одних сессиях с: ${l.slice(0,6).map(([b,c])=>`${A[b]} (${c})`).join(', ')}.`:`${A[selN]} почти не смешивается с другими главными артистами.`;drawN()});
+ watch(ns,drawN);
+ const cl0=E2.gn.filter(n=>n[5]===0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(n=>A[n[0]]);
+ $('neth').textContent=`Карта вкуса: ${cl0.join(', ')} — в центре, а CUPSIZE, madk1d и тёмный принц живут отдельным островом`;
+ /* ---------- wrapped per year ---------- */
+ const yrs=[...new Set(DY.sum.map((_,i)=>dayS(i).slice(0,4)))];let wy=yrs[yrs.length-2]||yrs[0];
+ const wrap=y=>{let h=0,best=[0,''],run=0,brun=0,days=0;const ah=new Map(),th=new Map();let rep=null;
+  DY.sum.forEach((v,i)=>{const d=dayS(i);if(!d.startsWith(y))return;const s=v[0]+v[1]+v[2];h+=s;if(s>best[0])best=[s,d];if(s>.02){days++;run++;brun=Math.max(brun,run)}else run=0;
+   DY.tr[i].forEach(([t,n,m])=>{ah.set(TR[t][1],(ah.get(TR[t][1])||0)+m/60);th.set(t,(th.get(t)||0)+m/60);if(!rep||n>rep[2])rep=[t,d,n]})});
+  const ta=[...ah.entries()].sort((a,b)=>b[1]-a[1]),tt=[...th.entries()].sort((a,b)=>b[1]-a[1]);
+  const g=new Map();ah.forEach((v,a)=>{const k=gk(a);if(k)g.set(k,(g.get(k)||0)+v)});const tg=[...g.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const nw=ta.filter(([a])=>aF[a].startsWith(y)).length;
+  return {h,best,brun,days,ta,tt,tg,nw,rep}};
+ const renderW=()=>{$('wyrs').innerHTML=yrs.map(y=>`<button aria-pressed="${y===wy}" data-y="${y}">${y}</button>`).join('');const w=wrap(wy);
+  $('wrh').textContent=`${wy}: ${fmt(w.h)} ч музыки, главный артист — ${w.ta.length?A[w.ta[0][0]]:'—'}`;
+  $('wcard').innerHTML=`<div><span class="big2">${fmt(w.h)} ч</span><span class="muted">${w.days} дней с музыкой${wy==='2021'?', с сентября':''}${wy===yrs[yrs.length-1]?', по 30 ноября':''}</span><div class="kv" style="margin-top:12px"><span>Артистов</span><span>${w.ta.length}, из них новых ${w.nw}</span><span>Главный жанр</span><span>${w.tg?GN[w.tg[0]]:'—'}</span><span>Пик суток</span><span>${E2.ypk[wy]!=null?E2.ypk[wy]+':00':'—'}</span><span>Лучший день</span><span>${w.best[1]?dlab(w.best[1])+', '+fmt(w.best[0])+' ч':'—'}</span><span>Серия</span><span>${w.brun} дней подряд</span>${w.rep?`<span>На повторе</span><span>«${esc(TR[w.rep[0]][0])}», ${w.rep[2]} раз за ${dlab(w.rep[1])}</span>`:''}</div></div>
+   <div><h3 class="sub" style="margin-top:0">Артисты года</h3><ol>${w.ta.slice(0,7).map(([a,h])=>`<li>${esc(A[a])} · ${fmt(h)} ч</li>`).join('')}</ol></div>
+   <div><h3 class="sub" style="margin-top:0">Треки года</h3><ol>${w.tt.slice(0,7).map(([t,h])=>`<li>${esc(TR[t][0])} <span class="muted">— ${esc(A[TR[t][1]])}</span></li>`).join('')}</ol></div>`};
+ $('wyrs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wy=b.dataset.y;renderW()}});renderW();
+ /* ---------- playlists ---------- */
+ const last=dayS(DY.sum.length-1),cut=new Date(Date.parse(last+'T00:00:00Z'));const six=new Date(Date.UTC(cut.getUTCFullYear(),cut.getUTCMonth()-6,cut.getUTCDate())).toISOString().slice(0,10);
+ const it=t=>({t:TR[t][0],a:A[TR[t][1]],sp:TR[t][8]});
+ const lostA=[...Array(A.length).keys()].filter(a=>aH[a]>=1&&aL[a]<six).sort((a,b)=>aH[b]-aH[a]);
+ const byA=new Map();TR.forEach((t,i)=>{if(!byA.has(t[1]))byA.set(t[1],[]);byA.get(t[1]).push(i)});
+ const forgot=lostA.flatMap(a=>byA.get(a).sort((x,y)=>TR[y][3]-TR[x][3]).slice(0,3));
+ const y24=new Map();DY.tr.forEach((l,di)=>{if(!dayS(di).startsWith('2024'))return;l.forEach(([t,n,m])=>{if(TR[t][7]&2)y24.set(t,(y24.get(t)||0)+m)})});
+ const yt24=[...y24.entries()].sort((a,b)=>b[1]-a[1]).slice(0,50).map(e=>e[0]);
+ const spIdx=new Map(TR.map((t,i)=>[t[8],i]).filter(e=>e[0]));
+ const fin=EX.fin.map(r=>spIdx.get(r[5])).filter(v=>v!=null);
+ const PL=[['Забытые',`Лучшие треки ${lostA.length} артистов, которых он слушал час и больше, но не включал полгода.`,forgot],['Эпоха YouTube 2024','50 самых заслушанных треков 2024 года на YouTube Music, когда Spotify почти молчал.',yt24],['Всегда дослушиваю','Треки, которые почти никогда не переключались: запущены 10+ раз и дослушаны до конца.',fin]];
+ $('pls').innerHTML=PL.map(([n,d,l],k)=>`<div><h3>${esc(n)}</h3><span class="muted">${l.length} треков · ${esc(d)}</span><ol>${l.slice(0,6).map(t=>`<li>${esc(TR[t][0])} — ${esc(A[TR[t][1]])}</li>`).join('')}</ol><button class="btn main" data-k="${k}">Создать в Spotify</button><div class="pst" id="pst${k}"></div></div>`).join('');
+ $('pls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,d,l]=PL[+b.dataset.k];makePlaylist(n,d,l.map(it),$('pst'+b.dataset.k))});
+ if(!isGH)$('pllead').textContent+=' Кнопки работают на сайте nebelheym.github.io/music-stats: внутри Claude вход в Spotify заблокирован.';
+ /* finish a pending job after Spotify redirect */
+ const q=new URLSearchParams(location.search);
+ if(q.get('code')&&isGH){history.replaceState(null,'',location.pathname+'#pl');try{await tokenFromCode(q.get('code'));const job=JSON.parse(ss.get('pk_job')||'null');ss.del('pk_job');if(job){const out=$('pst0');$('pl').scrollIntoView();out.textContent='';makePlaylist(job.name,job.desc,job.items,out)}}catch(e){$('pst0').textContent='Вход в Spotify не удался. Попробуйте ещё раз.'}}
+ else if(q.get('error')){history.replaceState(null,'',location.pathname+'#pl');$('pst0').textContent='Вход в Spotify отменён.'}
 }).catch(()=>{});
 }
 </script>
