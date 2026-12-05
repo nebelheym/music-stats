@@ -192,7 +192,27 @@ h1{font-size:clamp(34px,5vw,52px)}
 .same{color:var(--hi)}
 @media(max-width:760px){.g2,.cmpcols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="disc">
+<style>
+.tt{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tt li{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,9em) auto;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+.tt .r{font:600 18px/1 Unbounded,sans-serif;color:var(--mute);text-align:right}
+.tt li:nth-child(-n+3) .r{color:var(--hi)}
+.tt .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tt .t span{color:var(--mute);font-size:13px}
+.tt .m{display:grid;gap:4px;font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.tt li{grid-template-columns:2em minmax(0,1fr) auto}.tt .m{display:none}}
+</style>
+<section class="band" id="top">
+ <div class="wrap">
+  <h2 id="toph">Топ песен</h2>
+  <p class="lead">Самые заслушанные песни по всем трём сервисам. «По часам» честнее: песни, которые часто переключают, не раздувают результат. «По запускам» показывает, что включалось чаще всего.</p>
+  <div class="ctl"><button class="btn" id="tsh1" aria-pressed="true">По часам</button><button class="btn" id="tsh2" aria-pressed="false">По запускам</button></div>
+  <div class="yrs" id="tyrs"></div>
+  <ol class="tt" id="tlist"></ol>
+  <button class="btn" id="tmore" style="margin-top:12px">Показать 50</button>
+ </div>
+</section>
+<section class="band" id="disc" style="background:#1c1626">
  <div class="wrap">
   <h2 id="disch">Открытия и потери</h2>
   <p class="lead">Сверху — сколько новых артистов появилось в каждом месяце (с хотя бы 10 минутами за всё время). Снизу — в каком месяце в последний раз звучали артисты, которых он слушал час и больше, но не включал уже полгода.</p>
@@ -203,7 +223,7 @@ h1{font-size:clamp(34px,5vw,52px)}
   </div>
  </div>
 </section>
-<section class="band" id="cmp" style="background:#1c1626">
+<section class="band" id="cmp">
  <div class="wrap">
   <h2 id="cmph">Сравнение</h2>
   <div class="ctab"><button class="btn" id="cta" aria-pressed="true">Два артиста</button><button class="btn" id="ctb" aria-pressed="false">Два года</button></div>
@@ -229,7 +249,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 .player .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .player iframe{flex:1;height:80px;border:0;border-radius:12px}
 </style>
-<section class="band" id="tracks">
+<section class="band" id="tracks" style="background:#1c1626">
  <div class="wrap">
   <h2 id="tsh">Любая песня: сколько раз, когда впервые и когда в последний раз</h2>
   <p class="lead">Поиск по всем трекам из трёх сервисов. «Переключал» — доля запусков, которые были пропущены. Кнопки открывают трек в Spotify, YouTube Music или Apple Music; ▶ играет его прямо здесь.</p>
@@ -239,7 +259,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 </section>
 <div class="player" id="player"><div class="in"><iframe id="pframe" title="Плеер Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><button class="btn" id="pclose" aria-label="Закрыть плеер">✕</button></div></div>
 
-<section class="band" id="years" style="background:#1c1626">
+<section class="band" id="years">
  <div class="wrap">
   <h2>Год за годом вкус уходил от инди к своему ядру</h2>
   <div class="yrs" id="yrs"></div>
@@ -286,7 +306,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 .pst a{color:var(--sp)}
 @media(max-width:860px){.wrc,.pls{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="wrapped">
+<section class="band" id="wrapped" style="background:#1c1626">
  <div class="wrap">
   <h2 id="wrh">Итоги каждого года по трём сервисам</h2>
   <p class="lead">Как Spotify Wrapped, только за все годы с 2021-го и со всеми сервисами вместе.</p>
@@ -294,7 +314,7 @@ h1{font-size:clamp(34px,5vw,52px)}
   <div class="wrc" id="wcard"></div>
  </div>
 </section>
-<section class="band" id="genres" style="background:#1c1626">
+<section class="band" id="genres">
  <div class="wrap">
   <h2 id="genh">Жанры во времени</h2>
   <p class="lead">Доля каждого жанра в часах прослушивания, по кварталам, все сервисы вместе. Жанры размечены вручную для 220 главных артистов, это около 70% всего времени; остальное — в «прочем». Нажмите на жанр, чтобы оставить только его.</p>
@@ -302,7 +322,7 @@ h1{font-size:clamp(34px,5vw,52px)}
   <div class="fig" id="gchart"><svg id="gsvg" role="img" aria-label="Доли жанров по кварталам"></svg></div>
  </div>
 </section>
-<section class="band" id="net-s">
+<section class="band" id="net-s" style="background:#1c1626">
  <div class="wrap">
   <h2 id="neth">Карта вкуса: кто звучит в одних и тех же сессиях</h2>
   <p class="lead">45 главных артистов. Линия — их часто включают в одну сессию (заход без перерыва больше 20 минут). Цвет — кластер, который алгоритм нашёл сам по этим связям, без жанровой разметки. Размер — часы. Нажмите на артиста, чтобы увидеть его соседей.</p>
@@ -310,7 +330,7 @@ h1{font-size:clamp(34px,5vw,52px)}
   <p class="nl" id="nl">Нажмите на круг.</p>
  </div>
 </section>
-<section class="band" id="habits" style="background:#1c1626">
+<section class="band" id="habits">
  <div class="wrap">
   <h2 id="clockh">Сутки: музыка звучит с утра до глубокой ночи</h2>
   <p class="lead">Часы прослушивания по времени суток (берлинское время), все сервисы вместе. Справа — как именно он слушает, по данным Spotify.</p>
@@ -341,14 +361,14 @@ h1{font-size:clamp(34px,5vw,52px)}
 .tags.ban span.k{color:var(--ink);border-color:var(--yt)}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="mn">
+<section class="band" id="mn" style="background:#1c1626">
  <div class="wrap">
   <h2 id="mnh">Утренние и ночные артисты</h2>
   <p class="lead">Доля прослушивания артиста, пришедшаяся на утро (5:00–10:00) или на ночь (0:00–5:00). Только артисты с тремя и более часами; Spotify и YouTube Music.</p>
   <div class="g2"><div><h3 class="sub">Утро</h3><div id="morn"></div></div><div><h3 class="sub">Ночь</h3><div id="night"></div></div></div>
  </div>
 </section>
-<section class="band" id="sess" style="background:#1c1626">
+<section class="band" id="sess">
  <div class="wrap">
   <h2 id="sessh">Повторы и сессии</h2>
   <div class="g2">
@@ -357,7 +377,7 @@ h1{font-size:clamp(34px,5vw,52px)}
   </div>
  </div>
 </section>
-<section class="band" id="skip">
+<section class="band" id="skip" style="background:#1c1626">
  <div class="wrap">
   <h2 id="skiph">Скипаю сразу и слушаю до конца</h2>
   <p class="lead">Только Spotify: там видно, чем закончился каждый запуск. Учитываются треки, запущенные хотя бы 10 раз.</p>
@@ -367,14 +387,14 @@ h1{font-size:clamp(34px,5vw,52px)}
   </div>
  </div>
 </section>
-<section class="band" id="pl" style="background:#1c1626">
+<section class="band" id="pl">
  <div class="wrap">
   <h2>Плейлисты из истории — прямо в Spotify</h2>
   <p class="lead" id="pllead">Кнопка создаёт приватный плейлист в вашем аккаунте Spotify. Треки, которые звучали только на YouTube Music или Apple Music, ищутся в Spotify по названию. В машине времени есть такая же кнопка для любого дня или месяца.</p>
   <div class="pls" id="pls"></div>
  </div>
 </section>
-<section class="band" id="spotify">
+<section class="band" id="spotify" style="background:#1c1626">
  <div class="wrap">
   <h2>Spotify считает его одним из 0,33% самых преданных слушателей Дайте танк (!)</h2>
   <p class="lead">Что сервис сам записал о нём в 2025–2026 годах: итоги Wrapped, группы слушателей, блокировки и поиск.</p>
@@ -775,6 +795,24 @@ window.MSPL=makePlaylist;
  const aH=new Float64Array(A.length),aF=Array(A.length).fill('9999'),aL=Array(A.length).fill('0000');
  TR.forEach(t=>{aH[t[1]]+=t[3]/60;if(t[5]<aF[t[1]])aF[t[1]]=t[5];if(t[6]>aL[t[1]])aL[t[1]]=t[6]});
  const gk=a=>{const k=EX.gen[a]||'';return GN[k]?k:''};
+
+ /* ---------- top songs ---------- */
+ {let tby=0,tyr='all',tn=25;
+  const tys=['all',...new Set(DY.sum.map((_,i)=>dayS(i).slice(0,4)))];
+  const lk=x=>{let h='';if(x[8]&&isGH)h+=`<button class="play" data-sp="${esc(x[8])}" aria-label="Играть здесь">▶</button>`;if(x[8])h+=`<a class="sp" href="https://open.spotify.com/track/${esc(x[8])}" target="_blank" rel="noopener">SP</a>`;if(x[9])h+=`<a class="yt" href="https://music.youtube.com/watch?v=${esc(x[9])}" target="_blank" rel="noopener">YT</a>`;return `<span class="ln">${h}</span>`};
+  const yAgg=new Map();
+  const agg=y=>{if(y==='all')return TR.map((x,i)=>[i,x[3],x[2]]);if(yAgg.has(y))return yAgg.get(y);const mm=new Map();DY.tr.forEach((l,di)=>{if(!dayS(di).startsWith(y))return;l.forEach(([t,n,m])=>{const e=mm.get(t)||[0,0];e[0]+=m;e[1]+=n;mm.set(t,e)})});const r=[...mm.entries()].map(([t,[m,n]])=>[t,m,n]);yAgg.set(y,r);return r};
+  const renderTop=()=>{
+   $('tyrs').innerHTML=tys.map(y=>`<button aria-pressed="${y===tyr}" data-y="${y}">${y==='all'?'Всё время':y}</button>`).join('');
+   const l=agg(tyr).slice().sort((a,b)=>tby?b[2]-a[2]||b[1]-a[1]:b[1]-a[1]).slice(0,tn);
+   $('tlist').innerHTML=l.map(([t,m,n],k)=>{const x=TR[t];return `<li><span class="r">${k+1}</span><span class="t"><b>${esc(x[0])}</b><span>${esc(A[x[1]])}</span></span><span class="m"><span>${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'} · ${n} раз</span><span>${tyr==='all'?(x[5].slice(0,4)===x[6].slice(0,4)?x[5].slice(0,4):x[5].slice(0,4)+'–'+x[6].slice(0,4)):''}</span></span>${lk(x)}</li>`}).join('');
+   const f=l[0];$('toph').textContent=f?`Топ песен${tyr==='all'?'':' '+tyr+' года'}: на первом месте «${TR[f[0]][0]}» — ${A[TR[f[0]][1]]}`:'Топ песен';
+   $('tmore').textContent=tn===25?'Показать 50':'Свернуть до 25'};
+  $('tyrs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tyr=b.dataset.y;renderTop()}});
+  $('tsh1').addEventListener('click',()=>{tby=0;$('tsh1').setAttribute('aria-pressed',true);$('tsh2').setAttribute('aria-pressed',false);renderTop()});
+  $('tsh2').addEventListener('click',()=>{tby=1;$('tsh2').setAttribute('aria-pressed',true);$('tsh1').setAttribute('aria-pressed',false);renderTop()});
+  $('tmore').addEventListener('click',()=>{tn=tn===25?50:25;renderTop()});
+  renderTop();}
  /* ---------- repeats ---------- */
  const reps=[];const wk=new Map();
  DY.tr.forEach((l,di)=>{const d=dayS(di);const w=Math.floor((di+start/864e5+3)/7);l.forEach(([t,n])=>{if(n>=4)reps.push([t,d,n]);const k=t+'|'+w;wk.set(k,(wk.get(k)||0)+n)})});
