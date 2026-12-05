@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Музыка Сергея</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17121f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Музыка">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -317,7 +325,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 <section class="band" id="genres">
  <div class="wrap">
   <h2 id="genh">Жанры во времени</h2>
-  <p class="lead">Доля каждого жанра в часах прослушивания, по кварталам, все сервисы вместе. Жанры размечены вручную для 220 главных артистов, это около 70% всего времени; остальное — в «прочем». Нажмите на жанр, чтобы оставить только его.</p>
+  <p class="lead">Доля каждого жанра в часах прослушивания, по кварталам, все сервисы вместе. Жанры размечены вручную для 270 главных артистов, это около 75% всего времени; остальное — в «прочем». Нажмите на жанр, чтобы оставить только его.</p>
   <div class="leg" id="gleg"></div>
   <div class="fig" id="gchart"><svg id="gsvg" role="img" aria-label="Доли жанров по кварталам"></svg></div>
  </div>
@@ -397,7 +405,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 <section class="band" id="spotify" style="background:#1c1626">
  <div class="wrap">
   <h2>Spotify считает его одним из 0,33% самых преданных слушателей Дайте танк (!)</h2>
-  <p class="lead">Что сервис сам записал о нём в 2025–2026 годах: итоги Wrapped, группы слушателей, блокировки и поиск.</p>
+  <p class="lead">Что сервис сам записал о нём в 2025–2026 годах: итоги Wrapped и группы слушателей.</p>
   <div class="wr">
    <div><b>355 ч</b><span>за 2025 год по Wrapped</span></div>
    <div><b>577</b><span>новых артистов за год</span></div>
@@ -405,10 +413,8 @@ h1{font-size:clamp(34px,5vw,52px)}
    <div><b>114 раз</b><span>«Встречай восток» (YERKATT) — трек года</span></div>
    <div><b>39 лет</b><span>«музыкальный возраст»: вкус начала 2000-х</span></div>
   </div>
-  <div class="cols">
+  <div class="cols" style="grid-template-columns:minmax(0,1fr)">
    <div><h3>Супер-слушатель у 18 артистов</h3><p class="muted">Самая верхняя группа слушателей, которую Spotify выделяет у каждого артиста.</p><div class="tags" id="sup"></div></div>
-   <div><h3>Анти-вкус: 49 блокировок</h3><p class="muted">Часть списка. Красной рамкой — те, кого он ещё недавно слушал или лайкал на других сервисах.</p><div class="tags ban" id="ban"></div></div>
-   <div><h3>Что он ищет осенью 2026</h3><p class="muted">Частые запросы в поиске Spotify с сентября по ноябрь, 2617 запросов: темнее и тяжелее.</p><div class="tags" id="srch"></div></div>
   </div>
  </div>
 </section>
@@ -422,11 +428,13 @@ footer ul{margin:8px 0 0;padding-left:1.2em}
  <div class="wrap">
   <b style="color:var(--ink)">Откуда данные</b>
   <ul>
-   <li>Spotify Extended streaming history (34 905 прослушиваний, сентябрь 2021 — ноябрь 2026) и пакет Account data с Wrapped 2025, блокировками и поиском.</li>
+   <li>Spotify Extended streaming history (34 905 прослушиваний, сентябрь 2021 — ноябрь 2026) и пакет Account data с Wrapped 2025.</li>
    <li>YouTube Music: Google Takeout канала Nebelheym, 5765 музыкальных запусков с декабря 2023 года; часы оценены.</li>
    <li>Apple Music: Play History Daily Tracks, 1257 прослушиваний, сентябрь 2023 — февраль 2026.</li>
    <li>Время пересчитано в берлинское (UTC+1).</li>
   </ul>
+  <p id="upd" style="margin:10px 0 0"></p>
+  <p style="margin:6px 0 0">Большая волна, артисты, сутки и годы вверху посчитаны по выгрузкам. Машина времени, календарь, поиск, топ песен, итоги года и открытия дополняются новыми прослушиваниями из Spotify автоматически.</p>
  </div>
 </footer>
 
@@ -539,11 +547,11 @@ $('clockh').textContent=`Пик суток — ${pkH}:00, а ${Math.round(nightS
 
 /* spotify view */
 const SUP=['Дайте танк (!)','Toxi$','MAYOT','zer0cks','Noize MC','Big Baby Tape','Платина','OG Buda','VILLIAN','kizaru','CUPSIZE','BUSHIDO ZHO','dexey!','pyrokinesis','Aarne','madk1d','ЛСП','ONDA ANDAR'];
-const BAN=[['Кишлак',1],['GSPD',1],['Oxxxymiron',0],['Slava KPSS',0],['Lizer',0],['макулатура',0],['ночные грузчики',0],['УННВ',0],['plenka',0],['Синдром Восьмиклассника',0],['Cold Carti',1],['Bitard671',1],['Unheilig',0],['Insane Clown Posse',0],['Свидетельство О Смерти',0],['Формация Лимон',0]];
-const SR=['Ghostemane','Scarlxrd','City Morgue','Kordhell','Ken Carson','Travis Scott','Acid Bath','Massive Attack','Metallica','Deftones','Смарагдове','Порез на Собаке','кролики','фонк'];
+const BAN=[];
+const SR=[];
 $('sup').innerHTML=SUP.map(s=>`<span>${esc(s)}</span>`).join('');
-$('ban').innerHTML=BAN.map(([s,k])=>`<span class="${k?'k':''}">${esc(s)}</span>`).join('');
-$('srch').innerHTML=SR.map(s=>`<span>${esc(s)}</span>`).join('');
+if($('ban'))$('ban').innerHTML=BAN.map(([s,k])=>`<span class="${k?'k':''}">${esc(s)}</span>`).join('');
+if($('srch'))$('srch').innerHTML=SR.map(s=>`<span>${esc(s)}</span>`).join('');
 
 sel=D.arts[0];renderList();renderPanel();renderYear();drawWave();
 }
@@ -613,7 +621,7 @@ function renderDay(){
  const title=month?`${MONN[d.getUTCMonth()]} ${d.getUTCFullYear()}`:`${d.getUTCDate()} ${MONF[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${WD[(d.getUTCDay()+6)%7]}`;
  let h=`<h3>${title}</h3>`;
  if(!tot){h+=`<p class="muted">В этот ${month?'месяц':'день'} в выгрузках нет ни одного прослушивания. До декабря 2023 года это может значить, что музыка звучала на YouTube Music, история которого за те годы удалена.</p>`}
- else{h+=`<div class="dg"><div><div class="muted">${fmt(tot)} ч музыки · ${list.length} ${list.length%10===1&&list.length%100!==11?'трек':'треков'}</div><div class="split">${SVC.map((s,j)=>`<div style="border-color:${s[1]}"><b>${fmt(sv[j])} ч</b>${s[0]}</div>`).join('')}</div><div class="muted">Артисты</div><div class="dart">${ta.map(([a,m])=>`<span>${esc(TK.artists[a])} · ${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'}</span>`).join('')}</div></div><ul class="tl" style="margin-top:0">${list.slice(0,month?20:12).map(([t,[n,m]])=>{const x=TK.tracks[t];return `<li><span class="t">${esc(x[0])} <small>— ${esc(TK.artists[x[1]])} · ${n?n+'×, ':''}${Math.round(m)} мин</small></span>${links(x)}</li>`}).join('')}</ul><button class="btn main" id="dpl" style="margin-top:12px">Собрать плейлист из ${month?'этого месяца':'этого дня'}</button><div class="pst" id="dpst"></div></div>`}
+ else{h+=`<div class="dg"><div><div class="muted">${fmt(tot)} ч музыки · ${list.length} ${list.length%10===1&&list.length%100!==11?'трек':[2,3,4].includes(list.length%10)&&![12,13,14].includes(list.length%100)?'трека':'треков'}</div><div class="split">${SVC.map((s,j)=>`<div style="border-color:${s[1]}"><b>${fmt(sv[j])} ч</b>${s[0]}</div>`).join('')}</div><div class="muted">Артисты</div><div class="dart">${ta.map(([a,m])=>`<span>${esc(TK.artists[a])} · ${m>=60?fmt(m/60)+' ч':Math.round(m)+' мин'}</span>`).join('')}</div></div><ul class="tl" style="margin-top:0">${list.slice(0,month?20:12).map(([t,[n,m]])=>{const x=TK.tracks[t];return `<li><span class="t">${esc(x[0])} <small>— ${esc(TK.artists[x[1]])} · ${n?n+'×, ':''}${Math.round(m)} мин</small></span>${links(x)}</li>`}).join('')}</ul><button class="btn main" id="dpl" style="margin-top:12px">Собрать плейлист из ${month?'этого месяца':'этого дня'}</button><div class="pst" id="dpst"></div></div>`}
  curList={title,items:list.slice(0,100).map(([t])=>({t:TK.tracks[t][0],a:TK.artists[TK.tracks[t][1]],sp:TK.tracks[t][8]}))};
  $('dcard').innerHTML=h;$('dpick').value=iso(d);
 }
@@ -637,7 +645,15 @@ function search(){
 }
 $('tq').addEventListener('input',search);
 
-const MSP=Promise.all(['tracks.json','days.json','extra.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));window.MSDATA=MSP;
+function mergeRecent(TK,DY,R){const plays=(R.plays||[]).filter(p=>p.t>DY.last_ts);window.MSRECENT={n:plays.length,checked:R.checked||''};if(!plays.length)return;
+ const spI=new Map(TK.tracks.map((t,i)=>[t[8],i]).filter(e=>e[0])),aI=new Map(TK.artists.map((a,i)=>[a.toLowerCase(),i])),st=Date.parse(DY.start+'T00:00:00Z');
+ plays.forEach(p=>{const d=new Date(Date.parse(p.t)+36e5).toISOString().slice(0,10),di=Math.round((Date.parse(d+'T00:00:00Z')-st)/864e5);
+  while(DY.sum.length<=di){DY.sum.push([0,0,0]);DY.tr.push([])}
+  let ti=spI.get(p.id);if(ti==null){let ai=aI.get(p.a.toLowerCase());if(ai==null){ai=TK.artists.length;TK.artists.push(p.a);aI.set(p.a.toLowerCase(),ai)}ti=TK.tracks.length;TK.tracks.push([p.n,ai,0,0,0,d,d,1,p.id,'','']);spI.set(p.id,ti)}
+  const t=TK.tracks[ti],mn=p.ms/6e4;t[2]++;t[3]+=mn;if(d<t[5])t[5]=d;if(d>t[6])t[6]=d;t[7]|=1;DY.sum[di][0]+=mn/60;const e=DY.tr[di].find(x=>x[0]===ti);if(e){e[1]++;e[2]+=mn}else DY.tr[di].push([ti,1,mn])});
+ DY.tr.forEach(l=>l.sort((a,b)=>b[2]-a[2]));window.MSRECENT.last=plays[plays.length-1].t}
+const MSP=Promise.all(['tracks.json','days.json','extra.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}))).then(async a=>{try{const r=await fetch('recent.json',{cache:'no-store'});if(r.ok)mergeRecent(a[0],a[1],await r.json())}catch(e){}
+ const u=document.getElementById('upd');if(u){const R=window.MSRECENT;u.textContent=R&&R.checked?`Автообновление: последняя проверка ${R.checked.slice(0,10)} ${R.checked.slice(11,16)} UTC, новых прослушиваний после выгрузки — ${R.n}.`:'Автообновление ещё не подключено: данные — по выгрузкам до конца ноября 2026.'}return a});window.MSDATA=MSP;
 MSP.then(([t,d])=>{TK=t;DY=d;let rec=0;DY.sum.forEach((v,i)=>{if(dayH(i)>dayH(rec))rec=i});cur=rec;cy=ds(cur).getUTCFullYear();renderYears();stats();renderDay();drawCal();search()})
  .catch(()=>{$('dcard').innerHTML='<p class="muted">Не удалось загрузить историю по дням. Обновите страницу.</p>'});
 }
@@ -652,10 +668,10 @@ const MON=['янв','фев','мар','апр','май','июн','июл','ав�
 const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const dlab=s=>`${+s.slice(8)} ${MONF[+s.slice(5,7)-1]} ${s.slice(0,4)}`;
 const mlab=s=>`${MON[+s.slice(5,7)-1]} ${s.slice(0,4)}`;
-const GEN=[['A','Рок и инди (рус/укр)','#e8a33d'],['B','Рэп и трэп (рус/укр)','#5aa9e6'],['C','Андеграунд и хайперпоп','#b07cf0'],['D','Западный рок и метал','#d4574a'],['E','Западный инди, альт и поп','#3fbf9b'],['F','Инструментал и саундтреки','#9aa3ad'],['','Прочее и неразмеченное','#4d4458']];
+const GEN=[['A','Рок и инди (рус/укр)','#e8a33d'],['B','Рэп и трэп (рус/укр)','#5aa9e6'],['C','Андеграунд и хайперпоп','#b07cf0'],['D','Западный рок и метал','#d4574a'],['E','Западный инди, поп и хип-хоп','#3fbf9b'],['P','Поп и шансон (рус/укр)','#f08fc0'],['F','Инструментал и саундтреки','#9aa3ad'],['','Прочее и неразмеченное','#4d4458']];
 const canEmbed=/github\.io$/.test(location.hostname);
 const spl=id=>(canEmbed?`<button class="play" data-sp="${esc(id)}" aria-label="Играть здесь">▶</button>`:'')+`<a class="sp" href="https://open.spotify.com/track/${esc(id)}" target="_blank" rel="noopener">SP</a>`;
-const ro=[];let EXG=[];const gk=a=>{const k=EXG[a]||'';return 'ABCDEF'.includes(k)&&k?k:''};const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);ro.push(o)};
+const ro=[];let EXG=[];const gk=a=>{const k=EXG[a]||'';return 'ABCDEFP'.includes(k)&&k?k:''};const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);ro.push(o)};
 (window.MSDATA||Promise.reject()).then(([TK,DY,EX])=>{EXG=EX.gen;
  const start=Date.parse(DY.start+'T00:00:00Z');const dayS=i=>new Date(start+i*864e5).toISOString().slice(0,10);
  const months=[];for(let i=0;i<DY.sum.length;i++){const m=dayS(i).slice(0,7);if(months[months.length-1]!==m)months.push(m)}
@@ -757,7 +773,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=v=>v>=10?Math.round(v).toLocaleString('ru-RU'):(+v).toLocaleString('ru-RU',{maximumFractionDigits:1});
 const MONF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const dlab=s=>`${+s.slice(8,10)} ${MONF[+s.slice(5,7)-1]} ${s.slice(0,4)}`;
-const GN={A:'Рок и инди (рус/укр)',B:'Рэп и трэп (рус/укр)',C:'Андеграунд и хайперпоп',D:'Западный рок и метал',E:'Западный инди, альт и поп',F:'Инструментал и саундтреки'};
+const GN={A:'Рок и инди (рус/укр)',B:'Рэп и трэп (рус/укр)',C:'Андеграунд и хайперпоп',D:'Западный рок и метал',E:'Западный инди, поп и хип-хоп',P:'Поп и шансон (рус/укр)',F:'Инструментал и саундтреки'};
 const CL=['#e8a33d','#5aa9e6','#b07cf0','#d4574a','#3fbf9b','#f08fc0','#c9c36a','#8fd0ff','#9aa3ad','#e07b39','#7d6bd6'];
 const isGH=/github\.io$/.test(location.hostname);
 const ros=[];const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);ros.push(o)};
@@ -773,7 +789,7 @@ const tok=()=>{const t=ss.get('pk_t'),e=+(ss.get('pk_exp')||0);return t&&Date.no
 async function api(path,opt={}){const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+tok(),'Content-Type':'application/json'}});if(r.status===429){await new Promise(z=>setTimeout(z,1500));return api(path,opt)}return r}
 async function makePlaylist(name,desc,items,out){
  if(!isGH){out.textContent='Создание плейлистов работает на сайте nebelheym.github.io/music-stats — здесь, внутри Claude, вход в Spotify заблокирован.';return}
- if(!tok()){ss.set('pk_job',JSON.stringify({name,desc,items}));out.textContent='Перехожу ко входу в Spotify…';login();return}
+ if(!tok()){ss.set('pk_job',JSON.stringify({name,desc,items}));out.textContent='Перехожу ко входу в Spotify…';location.href='auth.html?for=pl';return}
  out.textContent='Ищу треки в Spotify…';const uris=[];let miss=0;
  for(let i=0;i<items.length;i++){const it=items[i];if(it.sp){uris.push('spotify:track:'+it.sp);continue}
   const q=`track:${it.t.replace(/["]/g,'')} artist:${it.a.replace(/["]/g,'')}`;const r=await api('/search?'+new URLSearchParams({q,type:'track',limit:'1'}));
@@ -874,13 +890,13 @@ window.MSPL=makePlaylist;
  $('pls').innerHTML=PL.map(([n,d,l],k)=>`<div><h3>${esc(n)}</h3><span class="muted">${l.length} треков · ${esc(d)}</span><ol>${l.slice(0,6).map(t=>`<li>${esc(TR[t][0])} — ${esc(A[TR[t][1]])}</li>`).join('')}</ol><button class="btn main" data-k="${k}">Создать в Spotify</button><div class="pst" id="pst${k}"></div></div>`).join('');
  $('pls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [n,d,l]=PL[+b.dataset.k];makePlaylist(n,d,l.map(it),$('pst'+b.dataset.k))});
  if(!isGH)$('pllead').textContent+=' Кнопки работают на сайте nebelheym.github.io/music-stats: внутри Claude вход в Spotify заблокирован.';
- /* finish a pending job after Spotify redirect */
- const q=new URLSearchParams(location.search);
- if(q.get('code')&&isGH){history.replaceState(null,'',location.pathname+'#pl');try{await tokenFromCode(q.get('code'));const job=JSON.parse(ss.get('pk_job')||'null');ss.del('pk_job');if(job){const out=$('pst0');$('pl').scrollIntoView();out.textContent='';makePlaylist(job.name,job.desc,job.items,out)}}catch(e){$('pst0').textContent='Вход в Spotify не удался. Попробуйте ещё раз.'}}
- else if(q.get('error')){history.replaceState(null,'',location.pathname+'#pl');$('pst0').textContent='Вход в Spotify отменён.'}
+ /* finish a pending job after returning from auth.html */
+ const job=JSON.parse(ss.get('pk_job')||'null');
+ if(job&&tok()&&isGH){ss.del('pk_job');$('pl').scrollIntoView();makePlaylist(job.name,job.desc,job.items,$('pst0'))}
 }).catch(()=>{});
 }
 </script>
 
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

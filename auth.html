@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход в Spotify</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#17121f;color:#f3ede4;font:16px/1.55 system-ui,sans-serif;padding:max(5vw,16px)}
+main{max-width:720px;margin:0 auto}h1{font-size:30px;line-height:1.1;margin:0 0 12px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #3a3048;background:#ffd36e;color:#1b1404;font-weight:700;font-size:16px;cursor:pointer}
+.box{background:#211a2c;border:1px solid #3a3048;border-radius:12px;padding:14px;margin:12px 0}
+code{display:block;overflow-wrap:anywhere;background:#0e0b14;padding:10px;border-radius:8px;margin:6px 0;font-size:14px}
+.m{color:#b3a9bd}a{color:#35c27a}
+</style></head><body><main id="m"><h1>Вход в Spotify</h1><p class="m" id="st">Загрузка…</p></main>
+<script>
+{
+const CID='66401cb057df4e25b69458a74366d163',RED=location.origin+location.pathname;
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));const b64u=a=>b64(a).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const st=document.getElementById('st'),m=document.getElementById('m');
+async function login(mode){const v=b64u(crypto.getRandomValues(new Uint8Array(48)));ss.set('pk_v',v);ss.set('pk_mode',mode);const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ const scope=mode==='setup'?'user-read-recently-played':'playlist-modify-private playlist-modify-public';
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:CID,response_type:'code',redirect_uri:RED,code_challenge_method:'S256',code_challenge:ch,scope})}
+const q=new URLSearchParams(location.search);
+(async()=>{
+ if(q.get('error')){st.textContent='Вход отменён.';return}
+ if(!q.get('code')){const mode=q.get('for')==='setup'?'setup':'pl';
+  if(mode==='pl'){st.textContent='Перехожу ко входу в Spotify…';login('pl');return}
+  st.innerHTML='Эта страница один раз подключает автообновление: даёт сайту право читать последние прослушивания. Нажмите кнопку и войдите в Spotify.';
+  const b=document.createElement('button');b.className='btn';b.textContent='Подключить автообновление';b.onclick=()=>login('setup');m.appendChild(b);return}
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:CID,grant_type:'authorization_code',code:q.get('code'),redirect_uri:RED,code_verifier:ss.get('pk_v')||''})});
+ history.replaceState(null,'',location.pathname);
+ if(!r.ok){st.textContent='Spotify не принял вход (код '+r.status+'). Попробуйте ещё раз.';return}
+ const j=await r.json();
+ if(ss.get('pk_mode')!=='setup'){ss.set('pk_t',j.access_token);ss.set('pk_exp',String(Date.now()+j.expires_in*1000-60000));st.textContent='Готово, возвращаюсь на сайт…';location.replace('./#pl');return}
+ const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(j.refresh_token)));
+ const blob=new Uint8Array(iv.length+ct.length);blob.set(iv);blob.set(ct,iv.length);
+ st.textContent='Вход выполнен. Осталось два шага — ключ и зашифрованный токен ниже показываются один раз.';
+ m.insertAdjacentHTML('beforeend',`<div class="box"><b>1. Ключ — в секреты GitHub.</b><p class="m">Откройте настройки репозитория → Secrets and variables → Actions → New repository secret. Имя: <b>SP_KEY</b>, значение:</p><code id="k"></code><button class="btn" id="ck">Скопировать ключ</button><p class="m">Никому его не отправляйте, в том числе в чат.</p></div><div class="box"><b>2. Зашифрованный токен — в чат Claude.</b><p class="m">Без ключа он бесполезен, его можно хранить в публичном репозитории.</p><code id="c"></code><button class="btn" id="cc">Скопировать токен</button></div>`);
+ document.getElementById('k').textContent=b64(key);document.getElementById('c').textContent=b64(blob);
+ const cp=(id,b)=>{navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{b.textContent='Скопировано'}).catch(()=>{b.textContent='Выделите и скопируйте вручную'})};
+ document.getElementById('ck').onclick=e=>cp('k',e.target);document.getElementById('cc').onclick=e=>cp('c',e.target);
+})();
+}
+</script></body></html>
